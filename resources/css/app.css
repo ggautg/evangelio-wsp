@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../js/**/*.vue';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+
+    --color-paper: #f5efe3;
+    --color-paper-deep: #ece1cd;
+    --color-card: #fffdf8;
+    --color-ink: #2b241c;
+    --color-ink-soft: #736557;
+    --color-brand: #6f2c25;
+    --color-brand-deep: #511f1a;
+    --color-gold: #b5873b;
+    --color-gold-soft: #ecd9b0;
+}
+
+@layer base {
+    html {
+        background-color: var(--color-paper);
+        color: var(--color-ink);
+    }
+
+    body {
+        min-height: 100vh;
+        background-image:
+            radial-gradient(60rem 60rem at 110% -10%, rgba(181, 135, 59, 0.16), transparent 60%),
+            radial-gradient(45rem 45rem at -10% 0%, rgba(111, 44, 37, 0.1), transparent 55%);
+        background-attachment: fixed;
+    }
+
+    ::selection {
+        background-color: var(--color-gold-soft);
+    }
+}
+
+@layer components {
+    .card {
+        @apply rounded-3xl border border-black/5 bg-card shadow-[0_24px_70px_-48px_rgba(43,36,28,0.6)];
+    }
+
+    .eyebrow {
+        @apply text-[11px] font-semibold uppercase tracking-[0.24em] text-brand;
+    }
+
+    .field {
+        @apply w-full rounded-xl border border-black/10 bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-ink-soft/60 focus:border-gold focus:ring-2 focus:ring-gold/20;
+    }
+
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-paper transition hover:bg-brand-deep disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    .btn-ghost {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl border border-black/10 bg-white/70 px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-brand/30 hover:text-brand disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    .tab {
+        @apply inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium text-ink-soft transition hover:text-brand;
+    }
+
+    .tab-active {
+        @apply bg-brand text-paper shadow-sm hover:text-paper;
+    }
+}
