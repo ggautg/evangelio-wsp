@@ -18,4 +18,9 @@ interface WhatsAppGateway
      * @return array{connected: bool, qr: ?string, detail: string}
      */
     public function qr(): array;
+
+    /**
+     * @return array{ok: bool, detail: string}
+     */
+    public function restart(): array;
 }

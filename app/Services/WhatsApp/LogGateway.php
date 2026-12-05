@@ -35,4 +35,12 @@ class LogGateway implements WhatsAppGateway
             'detail' => 'El modo simulación no necesita vincular un teléfono.',
         ];
     }
+
+    public function restart(): array
+    {
+        return [
+            'ok' => false,
+            'detail' => 'El modo simulación no usa una conexión real de WhatsApp.',
+        ];
+    }
 }

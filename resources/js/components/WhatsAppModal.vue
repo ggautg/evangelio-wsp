@@ -13,6 +13,7 @@ const detail = ref('');
 const loading = ref(true);
 const connected = ref(false);
 const refreshing = ref(false);
+const restarting = ref(false);
 const isSimulation = computed(() => props.status.driver === 'log');
 let timer = null;
 
@@ -39,6 +40,30 @@ async function refresh() {
     } finally {
         loading.value = false;
         refreshing.value = false;
+    }
+}
+
+async function restart() {
+    if (restarting.value) {
+        return;
+    }
+
+    restarting.value = true;
+    detail.value = 'Reiniciando la conexión…';
+    qr.value = null;
+    connected.value = false;
+    loading.value = true;
+
+    try {
+        const data = await api.whatsappRestart();
+        detail.value = data.detail || 'Reiniciando la conexión…';
+        emit('connected');
+        setTimeout(refresh, 1500);
+    } catch (error) {
+        detail.value = error.message;
+        loading.value = false;
+    } finally {
+        restarting.value = false;
     }
 }
 
@@ -113,7 +138,12 @@ onBeforeUnmount(() => clearInterval(timer));
                         <p class="mt-3 font-serif text-xl font-semibold text-emerald-900">WhatsApp conectado</p>
                         <p class="mt-1 text-sm text-emerald-800">{{ props.status.phone ? `+${props.status.phone}` : 'Teléfono vinculado' }}</p>
                     </div>
-                    <button type="button" class="btn-primary mt-4 w-full" @click="$emit('close')">Listo</button>
+                    <div class="mt-4 grid grid-cols-2 gap-2">
+                        <button type="button" class="btn-ghost w-full" :disabled="restarting" @click="restart">
+                            {{ restarting ? 'Reiniciando…' : 'Reiniciar conexión' }}
+                        </button>
+                        <button type="button" class="btn-primary w-full" @click="$emit('close')">Listo</button>
+                    </div>
                 </template>
 
                 <template v-else>
@@ -133,9 +163,14 @@ onBeforeUnmount(() => clearInterval(timer));
                     <p class="mt-2 text-center text-xs text-ink-soft">
                         WhatsApp → Dispositivos vinculados → Vincular dispositivo
                     </p>
-                    <button type="button" class="btn-ghost mt-4 w-full" :disabled="refreshing" @click="refresh">
-                        {{ refreshing ? 'Actualizando…' : 'Actualizar código' }}
-                    </button>
+                    <div class="mt-4 grid grid-cols-2 gap-2">
+                        <button type="button" class="btn-ghost w-full" :disabled="restarting" @click="restart">
+                            {{ restarting ? 'Reiniciando…' : 'Reiniciar conexión' }}
+                        </button>
+                        <button type="button" class="btn-primary w-full" :disabled="refreshing" @click="refresh">
+                            {{ refreshing ? 'Actualizando…' : 'Actualizar código' }}
+                        </button>
+                    </div>
                 </template>
             </div>
         </div>

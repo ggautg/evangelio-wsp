@@ -4,7 +4,6 @@ use App\Http\Controllers\Api\FriendController;
 use App\Http\Controllers\Api\GospelController;
 use App\Http\Controllers\Api\MessageController;
 use App\Http\Controllers\Api\OverviewController;
-use App\Http\Controllers\Api\ReplyController;
 use App\Http\Controllers\Api\WhatsAppController;
 use App\Http\Controllers\Api\WhatsAppWebhookController;
 use Illuminate\Support\Facades\Route;
@@ -21,10 +20,8 @@ Route::post('/gospel/refresh', GospelController::class);
 Route::get('/messages', [MessageController::class, 'index']);
 Route::post('/messages/send', [MessageController::class, 'send']);
 
-Route::get('/replies', [ReplyController::class, 'index']);
-Route::delete('/replies/{reply}', [ReplyController::class, 'destroy']);
-
 Route::get('/whatsapp/status', [WhatsAppController::class, 'status']);
 Route::get('/whatsapp/qr', [WhatsAppController::class, 'qr']);
+Route::post('/whatsapp/restart', [WhatsAppController::class, 'restart']);
 
 Route::post('/webhooks/whatsapp', WhatsAppWebhookController::class);

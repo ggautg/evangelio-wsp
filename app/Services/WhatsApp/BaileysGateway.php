@@ -91,6 +91,32 @@ class BaileysGateway implements WhatsAppGateway
         }
     }
 
+    public function restart(): array
+    {
+        try {
+            $response = $this->client(10)->post('/restart');
+
+            if ($response->failed()) {
+                $detail = $response->json('error') ?? ('HTTP '.$response->status());
+
+                return [
+                    'ok' => false,
+                    'detail' => 'No se pudo reiniciar la conexión: '.$detail,
+                ];
+            }
+
+            return [
+                'ok' => true,
+                'detail' => $response->json('detail') ?? 'Reiniciando la conexión de WhatsApp…',
+            ];
+        } catch (ConnectionException|RuntimeException $exception) {
+            return [
+                'ok' => false,
+                'detail' => 'No se pudo contactar al puente en '.config('whatsapp.bridge_url').'. Iniciá Node con npm start en whatsapp-bridge.',
+            ];
+        }
+    }
+
     private function client(int $timeout): PendingRequest
     {
         return Http::baseUrl(rtrim((string) config('whatsapp.bridge_url'), '/'))

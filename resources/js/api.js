@@ -28,8 +28,7 @@ export const api = {
     refreshGospel: (date) => request('/gospel/refresh', { method: 'POST', body: { date } }),
     send: (payload) => request('/messages/send', { method: 'POST', body: payload }),
     messages: () => request('/messages'),
-    replies: () => request('/replies'),
-    deleteReply: (id) => request(`/replies/${id}`, { method: 'DELETE' }),
     whatsappStatus: () => request('/whatsapp/status'),
     whatsappQr: () => request('/whatsapp/qr'),
+    whatsappRestart: () => request('/whatsapp/restart', { method: 'POST' }),
 };

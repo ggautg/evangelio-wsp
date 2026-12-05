@@ -4,14 +4,12 @@ import { api } from './api';
 import GospelPanel from './components/GospelPanel.vue';
 import FriendsPanel from './components/FriendsPanel.vue';
 import HistoryPanel from './components/HistoryPanel.vue';
-import InboxPanel from './components/InboxPanel.vue';
 import WhatsAppModal from './components/WhatsAppModal.vue';
 
 const tabs = [
     { id: 'hoy', label: 'Hoy' },
     { id: 'amigos', label: 'Amigos' },
     { id: 'historial', label: 'Historial' },
-    { id: 'bandeja', label: 'Respuestas' },
 ];
 
 const activeTab = ref('hoy');
@@ -19,7 +17,6 @@ const loading = ref(true);
 const overview = ref(null);
 const friends = ref([]);
 const messages = ref([]);
-const replies = ref([]);
 const sending = ref(false);
 const refreshing = ref(false);
 const showWhatsApp = ref(false);
@@ -34,7 +31,6 @@ const stats = computed(
             friends: 0,
             active_friends: 0,
             sent_today: 0,
-            replies_today: 0,
         },
 );
 const whatsapp = computed(
@@ -71,15 +67,11 @@ async function loadMessages() {
     messages.value = (await api.messages()).data;
 }
 
-async function loadReplies() {
-    replies.value = (await api.replies()).data;
-}
-
 async function loadAll() {
     loading.value = true;
 
     try {
-        await Promise.all([loadOverview(), loadFriends(), loadMessages(), loadReplies()]);
+        await Promise.all([loadOverview(), loadFriends(), loadMessages()]);
     } catch (error) {
         notify(error.message, 'error');
     } finally {
@@ -90,15 +82,6 @@ async function loadAll() {
 async function reloadAfterChange() {
     try {
         await Promise.all([loadOverview(), loadFriends()]);
-    } catch (error) {
-        notify(error.message, 'error');
-    }
-}
-
-async function onReplyDeleted() {
-    try {
-        await Promise.all([loadReplies(), loadOverview()]);
-        notify('Respuesta eliminada.');
     } catch (error) {
         notify(error.message, 'error');
     }
@@ -130,14 +113,19 @@ async function sendGospel() {
         return;
     }
 
-    if (!window.confirm(`¿Enviar el evangelio a ${stats.value.active_friends} amigos activos?`)) {
+    const alreadySent = stats.value.sent_today > 0;
+    const confirmMessage = alreadySent
+        ? `Ya se envió el evangelio hoy a ${stats.value.sent_today} amigo(s). ¿Querés reenviarlo a los ${stats.value.active_friends} amigos activos?`
+        : `¿Enviar el evangelio a ${stats.value.active_friends} amigos activos?`;
+
+    if (!window.confirm(confirmMessage)) {
         return;
     }
 
     sending.value = true;
 
     try {
-        const { summary } = await api.send({ date: gospel.value?.date ?? null, force: false });
+        const { summary } = await api.send({ date: gospel.value?.date ?? null, force: alreadySent });
         await Promise.all([loadOverview(), loadMessages()]);
         notify(
             `${summary.sent} enviados · ${summary.skipped} omitidos · ${summary.failed} fallidos`,
@@ -157,10 +145,6 @@ async function onWhatsAppChanged() {
 function tabCount(id) {
     if (id === 'amigos') {
         return friends.value.length;
-    }
-
-    if (id === 'bandeja') {
-        return replies.value.length;
     }
 
     return 0;
@@ -237,8 +221,6 @@ onMounted(loadAll);
             />
 
             <HistoryPanel v-else-if="activeTab === 'historial'" :messages="messages" :loading="loading" />
-
-            <InboxPanel v-else :replies="replies" @deleted="onReplyDeleted" />
         </main>
 
         <footer class="mx-auto max-w-6xl px-4 pb-10 pt-2 text-center text-xs leading-relaxed text-ink-soft sm:px-6">
