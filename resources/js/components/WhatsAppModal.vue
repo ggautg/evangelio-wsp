@@ -48,8 +48,16 @@ async function restart() {
         return;
     }
 
+    const confirmed = window.confirm(
+        'Esto va a cerrar la sesión actual de WhatsApp y generar un QR nuevo. ¿Querés continuar?',
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
     restarting.value = true;
-    detail.value = 'Reiniciando la conexión…';
+    detail.value = 'Reiniciando la conexión y borrando la sesión anterior…';
     qr.value = null;
     connected.value = false;
     loading.value = true;

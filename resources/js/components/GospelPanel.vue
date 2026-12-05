@@ -68,11 +68,11 @@ defineEmits(['refresh', 'send', 'go-friends']);
                 </div>
                 <div class="px-2 py-3">
                     <p class="font-serif text-2xl text-ink">{{ stats.sent_today }}</p>
-                    <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft">Hoy</p>
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft">Enviados hoy</p>
                 </div>
                 <div class="px-2 py-3">
-                    <p class="font-serif text-2xl text-ink">{{ stats.replies_today }}</p>
-                    <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft">Respuestas</p>
+                    <p class="font-serif text-2xl text-ink">{{ stats.friends }}</p>
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft">Total</p>
                 </div>
             </div>
 

@@ -22,12 +22,21 @@ if defined PID (
     echo No habia un puente corriendo en el puerto 3001.
 )
 
+if exist "%BRIDGE%\auth" (
+    echo Borrando sesion anterior de WhatsApp ^(auth^)...
+    rmdir /S /Q "%BRIDGE%\auth"
+)
+
+if not exist "%BRIDGE%\auth" (
+    mkdir "%BRIDGE%\auth"
+)
+
 echo Iniciando puente de WhatsApp...
 start "Puente WhatsApp" /D "%BRIDGE%" cmd /k npm start
 
 echo.
 echo Esperando a que conecte...
 ping -n 8 127.0.0.1 >nul
-echo Listo. Revisa la ventana "Puente WhatsApp" para ver el estado.
+echo Listo. Revisa la ventana "Puente WhatsApp" para ver el QR nuevo.
 pause
 exit /b 0
