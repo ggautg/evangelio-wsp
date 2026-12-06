@@ -12,7 +12,7 @@ return [
     |
     */
 
-    'feed_url' => env('GOSPEL_FEED_URL', 'https://feed.evangelizo.org/v2/reader.php'),
+    'feed_url' => env('GOSPEL_FEED_URL', 'https://feed.evangelizo.org/v3/reader.php'),
 
     'lang' => env('GOSPEL_LANG', 'SP'),
 
