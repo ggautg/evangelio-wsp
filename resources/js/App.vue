@@ -225,6 +225,17 @@ onMounted(loadAll);
 
         <footer class="mx-auto max-w-6xl px-4 pb-10 pt-2 text-center text-xs leading-relaxed text-ink-soft sm:px-6">
             Texto: evangelizo.org · Envío manual por WhatsApp · Hecho para compartir la Palabra.
+            <span class="block pt-1 text-[10px] text-ink-soft/70">
+                Fondo:
+                <a
+                    href="https://commons.wikimedia.org/wiki/File:A_person_is_gently_flipping_through_the_pages_of_a_book_while_standing_by_a_window.jpg"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="underline decoration-black/20 underline-offset-2 hover:text-brand"
+                    >Shixart1985 / Wikimedia Commons</a
+                >
+                (CC BY 2.0)
+            </span>
         </footer>
 
         <WhatsAppModal
